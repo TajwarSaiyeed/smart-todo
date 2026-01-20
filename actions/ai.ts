@@ -31,7 +31,7 @@ export async function generateTodoSuggestions(
 ): Promise<AITodoSuggestion[]> {
   try {
     const genAI = getGenAI();
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       Based on the context: "${context}" and existing todos: ${JSON.stringify(existingTodos)},
@@ -107,7 +107,7 @@ export async function generateTodoSuggestions(
 export async function analyzeProductivity(todos: Pick<Todo, 'title' | 'priority' | 'category' | 'createdAt'>[]): Promise<AIInsight[]> {
   try {
     const genAI = getGenAI();
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       Analyze this todo data for productivity insights:
@@ -115,26 +115,26 @@ export async function analyzeProductivity(todos: Pick<Todo, 'title' | 'priority'
       Total todos: ${todos.length}
       
       Categories: ${JSON.stringify(
-        todos.reduce((acc, t) => {
-          acc[t.category] = (acc[t.category] || 0) + 1;
-          return acc;
-        }, {} as Record<string, number>)
-      )}
+      todos.reduce((acc, t) => {
+        acc[t.category] = (acc[t.category] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>)
+    )}
       
       Priorities: ${JSON.stringify(
-        todos.reduce((acc, t) => {
-          acc[t.priority] = (acc[t.priority] || 0) + 1;
-          return acc;
-        }, {} as Record<string, number>)
-      )}
+      todos.reduce((acc, t) => {
+        acc[t.priority] = (acc[t.priority] || 0) + 1;
+        return acc;
+      }, {} as Record<string, number>)
+    )}
       
       Recent todos: ${JSON.stringify(
-        todos.slice(-5).map((t) => ({
-          title: t.title,
-          category: t.category,
-          priority: t.priority,
-        }))
-      )}
+      todos.slice(-5).map((t) => ({
+        title: t.title,
+        category: t.category,
+        priority: t.priority,
+      }))
+    )}
       
       Provide 2-4 actionable insights about productivity patterns, organization, or suggestions for improvement.
       
@@ -194,7 +194,7 @@ export async function analyzeProductivity(todos: Pick<Todo, 'title' | 'priority'
 export async function improveTodoTitle(title: string, category: string): Promise<string> {
   try {
     const genAI = getGenAI();
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       Improve this todo title to be more specific and actionable:
@@ -231,7 +231,7 @@ export async function categorizeTodo(
 ): Promise<{ category: string; priority: string; reasoning: string }> {
   try {
     const genAI = getGenAI();
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       Analyze this todo and suggest the best category and priority:
@@ -304,7 +304,7 @@ export async function generateSmartTemplate(
 ): Promise<AITodoSuggestion[]> {
   try {
     const genAI = getGenAI();
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
 
     const prompt = `
       Create a todo template based on: "${description}"
